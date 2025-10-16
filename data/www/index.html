@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESP32 Data Logger</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>ESP32 Data Logger</h1>
+        
+        <div class="data-controls">
+            <button onclick="fetchLatestData()">Refresh Latest Data</button>
+            <div class="date-range">
+                <input type="datetime-local" id="dateFrom">
+                <input type="datetime-local" id="dateTo">
+                <button onclick="fetchDateRangeData()">Fetch Range</button>
+            </div>
+        </div>
+
+        <div class="current-values">
+            <div class="value-card">
+                <h3>Water Temperature</h3>
+                <p>In: <span id="waterTempIn">--</span>°C</p>
+                <p>Out: <span id="waterTempOut">--</span>°C</p>
+            </div>
+            <div class="value-card">
+                <h3>Water Flow</h3>
+                <p>Rate: <span id="waterFlowRate">--</span> L/min</p>
+            </div>
+            <div class="value-card">
+                <h3>Air Intake</h3>
+                <p>Temp: <span id="airIntakeTemp">--</span>°C</p>
+                <p>Flow: <span id="airIntakeFlow">--</span> m³/h</p>
+            </div>
+            <div class="value-card">
+                <h3>Air Exhaust</h3>
+                <p>Temp: <span id="airExhaustTemp">--</span>°C</p>
+                <p>Flow: <span id="airExhaustFlow">--</span> m³/h</p>
+            </div>
+            <div class="value-card">
+                <h3>Engine</h3>
+                <p>RPM: <span id="rpm">--</span></p>
+                <p>Gas Flow: <span id="gasFlowRate">--</span> L/h</p>
+            </div>
+            <div class="value-card">
+                <h3>Electrical</h3>
+                <p>Voltage: <span id="voltage">--</span>V</p>
+                <p>Current: <span id="ampere">--</span>A</p>
+            </div>
+            <div class="value-card">
+                <h3>Load</h3>
+                <p>Weight: <span id="loadCell">--</span>kg</p>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="dataChart"></canvas>
+        </div>
+    </div>
+    <script src="js/main.js"></script>
+</body>
+</html>
